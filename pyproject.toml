@@ -1,0 +1,25 @@
+[project]
+name = "gnn-ids"
+version = "0.1.0"
+description = "Обнаружение DoS/DDoS"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "matplotlib==3.11.2",
+    "networkx==3.7",
+    "numpy==2.5.4",
+    "pyside6-essentials==6.12.0",
+    "scipy==1.18.1",
+    "torch==2.12.1+cu126",
+]
+
+[tool.uv]
+package = false
+environments = ["sys_platform == 'win32' and platform_machine == 'AMD64'"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
